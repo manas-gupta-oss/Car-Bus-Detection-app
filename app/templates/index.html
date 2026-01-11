@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car & Bus Detection System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: yellowgreen;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .upload-box:hover {
+            border-color: #00eaff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label.upload-label {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #00eaff;
+            color: #000;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        label.upload-label:hover {
+            background: #00c2cc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 25px;
+            background: #ffb703;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffa200;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .result-section img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .prediction {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #00ffcc;
+        }
+
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚗 Car & Bus Detection</h1>
+    <p class="subtitle">Upload an image and detect vehicles using Computer Vision</p>
+
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+            <input type="file" id="upload_image" name="upload_image" accept="image/*" required>
+            <label for="upload_image" class="upload-label">Choose Image</label>
+            <br>
+            <button type="submit">Detect Vehicles</button>
+        </div>
+    </form>
+
+    <div class="result-section">
+        {% if full_filename %}
+            <img src="{{ url_for('static', filename=full_filename) }}" alt="Uploaded Image">
+        {% endif %}
+
+        {% if pred %}
+            <div class="prediction">
+                🔍 {{ pred }}
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        Powered by Flask · OpenCV · Haar Cascades
+    </footer>
+</div>
+
+</body>
+</html>
+
+
+            
